@@ -6,5 +6,12 @@ use Illuminate\Database\Eloquent\Model;
 
 class Mahasiswa extends Model
 {
-    //
+    protected $fillable = [
+        'nama',
+        'nim',
+        'prodi',
+        'email',
+        'nohp',
+        'foto',
+    ];
 }

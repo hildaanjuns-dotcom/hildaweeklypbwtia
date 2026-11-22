@@ -17,7 +17,7 @@ return new class extends Migration
             $table->bigInteger('nim')->unique();
             $table->string('prodi');
             $table->string('email')->unique();
-            $table->bigInteger('nohp')->unique();
+            $table->string('nohp', 15)->unique();
             $table->string('foto');
             $table->timestamps();
         });
