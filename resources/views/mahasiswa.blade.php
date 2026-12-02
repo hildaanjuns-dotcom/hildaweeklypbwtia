@@ -1,35 +1,39 @@
+
 @extends('layouts.backend')
 
 @section('content')
 
 <div class="container mt-4">
 
-    <div class="row">
-        <div class="col-md-12">
+    <h3>Data Mahasiswa</h3>
 
-            <h3>Data Mahasiswa</h3>
+    @if (session('success'))
+        <div class="alert alert-success">
+            {{ session('success') }}
+        </div>
+    @endif
 
-            <button type="button" class="btn btn-success mt-4">
-                Tambah +
-            </button>
+    <a href="{{ url('/tambahmahasiswa') }}" class="btn btn-success mt-3">
+        Tambah +
+    </a>
 
-            <table class="table table-bordered mt-3">
-                <thead>
-                    <tr>
-                        <th>No</th>
-                        <th>Nama</th>
-                        <th>NIM</th>
-                        <th>Prodi</th>
-                        <th>Email</th>
-                        <th>No.HP</th>
-                        <th>Foto</th>
-                        <th>Aksi</th>
-                    </tr>
-                </thead>
+    <div class="table-responsive mt-3">
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>No</th>
+                    <th>Nama</th>
+                    <th>NIM</th>
+                    <th>Prodi</th>
+                    <th>Email</th>
+                    <th>No.HP</th>
+                    <th>Foto</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
 
-                <tbody>
-
-                    @foreach ($datas as $data)
+            <tbody>
+                @forelse ($datas as $data)
                     <tr>
                         <td>{{ $loop->iteration }}</td>
                         <td>{{ $data->nama }}</td>
@@ -39,28 +43,35 @@
                         <td>{{ $data->nohp }}</td>
 
                         <td>
-                            <img src="{{ asset($data->foto) }}"
-                                 width="70"
-                                 height="70"
-                                 alt="Foto {{ $data->nama }}">
+                            @if ($data->foto)
+                                <img src="{{ asset($data->foto) }}"
+                                     width="70"
+                                     height="70"
+                                     style="object-fit: cover;">
+                            @else
+                                Tidak ada foto
+                            @endif
                         </td>
 
                         <td>
-                            <button type="button" class="btn btn-primary">
+                            <button class="btn btn-primary btn-sm" disabled>
                                 Edit
                             </button>
 
-                            <button type="button" class="btn btn-danger">
+                            <button class="btn btn-danger btn-sm" disabled>
                                 Hapus
                             </button>
                         </td>
                     </tr>
-                    @endforeach
-
-                </tbody>
-            </table>
-
-        </div>
+                @empty
+                    <tr>
+                        <td colspan="8" class="text-center">
+                            Belum ada data mahasiswa.
+                        </td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
     </div>
 
 </div>
