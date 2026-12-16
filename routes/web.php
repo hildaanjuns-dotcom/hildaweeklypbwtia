@@ -26,10 +26,15 @@ Route::get('/contact', function () {
     return view('contact', ['title' => 'contact']);
 });
 
-// DATA MAHASISWA
-Route::get('/datamahasiswa', [MahasiswaController::class, 'index']);
-
+/// retrive
+Route::get('/datamahasiswa', [MahasiswaController::class, 'index'])->name('datamahasiswa');
+/// create
 Route::get('/tambahmahasiswa', [MahasiswaController::class, 'tambahmahasiswa']);
 
 Route::post('/insertmahasiswa', [MahasiswaController::class, 'insertmahasiswa'])
     ->name('mahasiswa.store');
+///update
+Route::get('/tampildata/{id}', [MahasiswaController::class, 'getMahasiswa'])->name('tampildata');
+Route::post('/editMahasiswa/{id}', [MahasiswaController::class, 'editmahasiswa'])->name('editmahasiswa');
+/// delete
+Route::get('/deletedata/{id}', [MahasiswaController::class, 'deletedata'])->name('deletedata');
